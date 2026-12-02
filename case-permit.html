@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Permit Management | Srija Porandla</title>
+  <meta name="description" content="Case study: digitising the full permit lifecycle for a large urban national park — public website, staff counter portal and admin portal on one shared model." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Outfit:wght@300..800&family=Manrope:wght@400;500;600&family=Caveat:wght@600&family=Courier+Prime&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    Forest palette: forest #407527 · moss #97AA34 · sage #638256 · olive #6F6D56 · bark #342425
+    SCREENS: images/permit/*.png are exported from design/permit-screens.html
+    (powershell -ExecutionPolicy Bypass -File design/render-permit.ps1). All data is sample data.
+    The park, city and client are intentionally not named (NDA).
+  -->
+  <header class="header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><span class="mono">SP</span>Srija Porandla</a>
+      <nav class="pill-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+      <div class="header-actions"><a href="index.html#contact" class="btn-black">✉ <span>Let's talk</span></a><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener" class="btn-black sq" aria-label="LinkedIn">in</a></div>
+    </div>
+  </header>
+  <nav class="pill-nav float-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+
+  <main class="pm">
+
+    <!-- ================= COVER ================= -->
+    <section style="padding:40px 0 0">
+      <div class="pm-wrap">
+        <div class="pm-cover">
+          <div class="grid">
+            <div>
+              <p class="pm-kicker">UX case study · Public service platform · Phase 2</p>
+              <h1>Digital Permit <em>Management</em></h1>
+              <p class="lead-w">Digitising the full permit lifecycle for a large urban national park — daily, monthly and annual entry, online and at the counter.</p>
+              <div class="pm-tags"><span class="hl">Designed &amp; built — UX, UI and frontend development</span><span>Responsive public website</span><span>Staff portal</span><span>Admin portal</span></div>
+            </div>
+            <div class="pm-hero-shots">
+              <img class="pm-shot" src="images/permit/admin-dashboard.png" alt="Admin dashboard with live occupancy (sample data)" loading="lazy">
+              <img class="pm-shot" src="images/permit/hero-wallet.png" alt="My Pass Wallet (mobile) (sample data)" style="border-radius:22px;margin-bottom:-28px" loading="lazy">
+            </div>
+          </div>
+          <div class="pm-stats">
+            <div><b>4</b><span>user roles</span></div>
+            <div><b>3</b><span>permit types</span></div>
+            <div><b>7</b><span>features beyond the brief</span></div>
+            <div><b>3</b><span>phased releases</span></div>
+          </div>
+          <p class="pm-nda">Live product · client and product details under NDA · screens use sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pm-chapters"><nav>
+      <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#users">Users</a><a href="#research">Research</a><a href="#model">Permit model</a><a href="#flows">Flows</a><a href="#decisions">Decisions</a><a href="#beyond">Beyond the brief</a><a href="#trust">Trust</a><a href="#outcome">Outcome</a><a href="#learnings">Learnings</a>
+    </nav></div>
+
+    <!-- ================= 01 OVERVIEW ================= -->
+    <section class="pm-band" id="overview">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>01</i>Overview &amp; role</p><h2>From paper at the counter to one connected system</h2></div>
+          <p>A large urban national park sold daily, monthly and annual entry permits on paper. Annual passes were approved manually and offline, and nobody could see how many people were inside during a session.</p>
+        </div>
+        <div class="pm-overview">
+          <div>
+            <p class="role">I took this project from requirements to a live product. I designed it end to end — requirements analysis, user flows, information architecture, wireframes and high-fidelity UI for web, mobile, staff and admin — and then <mark class="pm-mark">built the frontend myself</mark>, working with the backend team through every release.</p>
+            <div class="pm-own">
+              <div><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M12 20l7-7-4-4-7 7v4z"/><path d="M15 9l-2-2 3-3 2 2zM4 20h4"/></svg></span><b>Product design</b><small>Research, flows, IA, wireframes, high-fidelity UI</small></div>
+              <div class="on"><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span><b>Frontend development</b><small>Built the public website, staff portal and admin portal UI</small></div>
+              <div><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><b>Delivered to production</b><small>Three releases, from first brief to live</small></div>
+            </div>
+            <div class="pm-phases">
+              <div><small>Phase 1</small><b>Public information website — live before this project</b></div>
+              <div class="on"><small>Phase 2 · this project</small><b>The full permit lifecycle, online and at the counter</b></div>
+            </div>
+          </div>
+          <div class="pm-surfaces">
+            <div class="pm-surface"><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Public website</b><span>Mobile-first. Guest and member purchase, passes and QR codes.</span></div></div>
+            <div class="pm-surface"><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M7 12h4M7 15h7"/></svg></span><div><b>Staff portal</b><span>Private. Counter ticketing, cash and UPI, printing, occupancy.</span></div></div>
+            <div class="pm-surface"><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Admin portal</b><span>Private. Approvals, pass control, pricing rules, reports.</span></div></div>
+            <p class="pm-shared">One shared permit, payment and occupancy model behind all three surfaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 PROBLEM ================= -->
+    <section class="pm-band mist" id="problem">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>02</i>The problem</p><h2>Six issues behind the counter</h2></div>
+          <p>They surfaced in the requirements document and while watching the counter at work.</p>
+        </div>
+        <div class="pm-g3">
+          <div class="pm-card pm-prob"><span class="n">01</span><h3>Manual, offline annual approvals</h3><p>Applicants had no visibility of status or of payment deadlines, and staff chased decisions by hand.</p></div>
+          <div class="pm-card pm-prob"><span class="n">02</span><h3>No live occupancy</h3><p>Nobody knew how many people were inside during a session, so capacity was guesswork.</p></div>
+          <div class="pm-card pm-prob"><span class="n">03</span><h3>Three permit types, three rulebooks</h3><p>Daily, monthly and annual each carried different eligibility, validity and payment rules.</p></div>
+          <div class="pm-card pm-prob"><span class="n">04</span><h3>Counter and online out of sync</h3><p>Paper counter sales and online sales were separate records that never reconciled.</p></div>
+          <div class="pm-card pm-prob"><span class="n">05</span><h3>Unclear permission boundaries</h3><p>Staff and admin capabilities overlapped, with no auditable record of who decided what.</p></div>
+          <div class="pm-card pm-prob"><span class="n">06</span><h3>Seasonal change versus history</h3><p>Prices, sessions and validity change seasonally, but past transactions must keep the rules that applied at the time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 USERS ================= -->
+    <section class="pm-band" id="users">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>03</i>Who it's for</p><h2>Three roles, three very different days</h2></div>
+          <p>A walker at the gate, a staff member at a busy window and an administrator at a desk all touch the same permit.</p>
+        </div>
+        <div class="pm-g3">
+          <div class="pm-persona">
+            <header><span class="pm-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M9 21l1.5-7L8 12l3-2 2 3 3 1"/></svg></span><div><b>Visitor &amp; member</b><small>Public website · mobile</small></div></header>
+            <ul><li>Buys permits online as a guest or a registered member</li><li>Manages passes and QR codes</li><li>Needs the right QR in one tap at the gate</li></ul>
+          </div>
+          <div class="pm-persona">
+            <header><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M7 12h4M7 15h7"/></svg></span><div><b>Front-desk staff</b><small>Staff portal · counter</small></div></header>
+            <ul><li>Issues assisted permits at the counter</li><li>Collects cash or UPI and prints QR tickets</li><li>Needs speed during morning and evening rush</li></ul>
+          </div>
+          <div class="pm-persona">
+            <header><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><div><b>Administrator</b><small>Admin portal · desktop</small></div></header>
+            <ul><li>Approves, rejects or holds annual permits</li><li>Controls members, passes, pricing and rules</li><li>Watches occupancy and reports</li></ul>
+          </div>
+        </div>
+        <div class="pm-rule"><span class="pm-ic" style="background:rgba(151,170,52,.18);color:var(--moss)"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>Key permission rule —</b> staff can view annual requests, but only admins can approve, reject or hold them.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 RESEARCH ================= -->
+    <section class="pm-band leaf" id="research">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>04</i>Research &amp; process</p><h2>Going where the work happens</h2></div>
+          <p>Ethnographic research first — observing people in their own setting before deciding what to design.</p>
+        </div>
+        <div class="pm-g3">
+          <div class="pm-card"><span class="pm-ic" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span><h3>Observation at the gate</h3><p>Watched the gate and counter during morning and evening sessions — how walkers queued, how cash was taken, how permits were noted by hand.</p></div>
+          <div class="pm-card"><span class="pm-ic" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Contextual interviews</h3><p>Spoke with front-desk staff, administrators and regular walkers about where the paper process slowed them down.</p></div>
+          <div class="pm-card"><span class="pm-ic" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M8 4h10v16H6V6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><h3>Requirements, rule by rule</h3><p>Took the requirements document apart, mapped every status, and logged gaps as open questions for the client.</p></div>
+        </div>
+        <div class="pm-diamond">
+          <svg viewBox="0 0 1000 200" role="img" aria-label="Double Diamond: Discover and Define, then Design, Develop and Deliver">
+            <path d="M20 100 L260 10 L500 100 L260 190 Z" fill="#EEF3E6" stroke="#638256" stroke-width="2"/>
+            <path d="M500 100 L740 10 L980 100 L740 190 Z" fill="#407527" stroke="#407527" stroke-width="2"/>
+            <line x1="260" y1="10" x2="260" y2="190" stroke="#638256" stroke-dasharray="4 5"/>
+            <line x1="740" y1="10" x2="740" y2="190" stroke="#97AA34" stroke-dasharray="4 5"/>
+            <text x="140" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#407527">Discover</text>
+            <text x="380" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#407527">Define</text>
+            <text x="620" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Design</text>
+            <text x="620" y="120" text-anchor="middle" font-size="13" fill="#DDE8C7">+ Develop</text>
+            <text x="860" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Deliver</text>
+          </svg>
+          <div class="pm-steps5">
+            <div><b>Discover</b>Field observation, interviews and a full requirements review.</div>
+            <div><b>Define</b>Four roles, permit and payment status models, agreed open questions.</div>
+            <div><b>Design</b>End-to-end flows for every role, wireframes to high-fidelity UI.</div>
+            <div><b>Develop</b>Built the frontend myself and integrated payment, QR and SMS states with the backend team.</div>
+            <div><b>Deliver</b>Shipped in three releases; live and used daily.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 PERMIT MODEL ================= -->
+    <section class="pm-band mist" id="model">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>05</i>Permit model &amp; rules</p><h2>One catalogue, three rulebooks</h2></div>
+          <p>Before any screens, I turned the requirements into one permit model so every channel behaves the same way.</p>
+        </div>
+        <div class="pm-g3">
+          <div class="pm-ticket daily"><div class="top"><small>Permit</small><b>Daily</b></div><div class="cut"></div><ul><li>Guest checkout allowed</li><li>One QR per visitor</li><li>Single entry</li></ul></div>
+          <div class="pm-ticket monthly"><div class="top"><small>Permit</small><b>Monthly</b></div><div class="cut"></div><ul><li>Registered members only</li><li>Face registration before payment</li><li>Valid for the calendar month</li></ul></div>
+          <div class="pm-ticket annual"><div class="top"><small>Permit</small><b>Annual</b></div><div class="cut"></div><ul><li>Registered members aged 12+</li><li>Citizen and senior categories</li><li>Admin review before payment</li><li>Pay within 30 days of approval, or the request moves to Hold</li></ul></div>
+        </div>
+        <div class="pm-states">
+          <div class="pm-state"><b>Annual application</b><div class="pm-pipe"><span>Pending</span><span class="ok">Accepted</span><span>Rejected</span><span class="warn">Hold</span><span>Payment pending</span><span class="ok">Issued</span></div></div>
+          <div class="pm-state"><b>Permit</b><div class="pm-pipe"><span>Pending payment</span><span class="ok">Active</span><span class="warn">Disabled</span><span>Expired</span><span>Used</span></div></div>
+          <div class="pm-state"><b>Payment</b><div class="pm-pipe"><span>Initiated</span><span>Pending</span><span class="ok">Successful</span><span class="warn">Failed</span></div></div>
+        </div>
+        <p class="pm-note">Entry is blocked outside the configured morning and evening sessions · Configuration changes are effective-dated, so past transactions keep the rules that applied at the time.</p>
+      </div>
+    </section>
+
+    <!-- ================= 06 FLOWS ================= -->
+    <section class="pm-band dark" id="flows">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>06</i>Key user flows</p><h2>Four journeys, one model underneath</h2></div>
+          <p>Every flow ends in the same place: a valid permit that counts toward shared occupancy and reports.</p>
+        </div>
+        <div class="pm-lanes">
+          <div class="pm-lane"><div><small>Daily · guest</small><b>Visitor</b></div><ol><li>Choose Daily</li><li>Continue as guest</li><li>Adults &amp; children</li><li>Names + mobile</li><li>Pay</li><li>One QR per visitor + SMS link</li><li>Scanned at gate</li></ol></div>
+          <div class="pm-lane"><div><small>Monthly · member</small><b>Member</b></div><ol><li>Log in</li><li>Register face</li><li>Pay</li><li>Active for the calendar month</li><li>QR in My Pass Wallet</li></ol></div>
+          <div class="pm-lane"><div><small>Annual · member</small><b>Member</b></div><ol><li>Choose category</li><li>Submit with reason</li><li>Admin review</li><li>SMS on approval</li><li>Register face</li><li>Pay within 30 days</li><li>Active</li></ol></div>
+          <div class="pm-lane"><div><small>Counter · staff</small><b>Front desk</b></div><ol><li>Headcount</li><li>Amount auto-calculated</li><li>UPI or cash with receipt reference</li><li>Print QR tickets</li><li>Counts toward shared occupancy</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 DECISIONS ================= -->
+    <section class="pm-band" id="decisions">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>07</i>Design decisions</p><h2>Five decisions that shaped the product</h2></div>
+          <p>Each one came with a cost. Here's what I chose, and what it traded away.</p>
+        </div>
+
+        <div class="pm-dec">
+          <div><div class="no">01</div><h3>One catalogue, three journeys</h3><p>Permit types sit side by side with their rules up front, so people choose the right path before they hit friction.</p><div class="pm-trade"><b>Trade-off</b>More rules visible on the first screen — but far fewer wrong-type or abandoned purchases.</div></div>
+          <img class="pm-shot" src="images/permit/permit-catalogue.jpg" alt="Public home and permit catalogue (sample data)" loading="lazy">
+        </div>
+
+        <div class="pm-dec rev">
+          <div><div class="no">02</div><h3>A fast counter screen for staff</h3><p>Headcount, auto-calculated price, pay, print — the whole assisted sale in one pass at the window.</p><div class="pm-trade"><b>Trade-off</b>A denser screen for staff — but counter sales now feed the same reports as online.</div></div>
+          <img class="pm-shot" src="images/permit/counter-ticketing.png" alt="Staff counter ticketing (sample data)" loading="lazy">
+        </div>
+
+        <div class="pm-dec">
+          <div><div class="no">03</div><h3>An admin command centre</h3><p>Live occupancy, sales, members and the annual review queue in one place, with drill-downs into each.</p><div class="pm-trade"><b>Trade-off</b>One busy dashboard instead of many tools — so hierarchy and drill-downs carry the load.</div></div>
+          <img class="pm-shot" src="images/permit/admin-dashboard.png" alt="Admin dashboard with live occupancy (sample data)" loading="lazy">
+        </div>
+
+        <div class="pm-dec rev">
+          <div><div class="no">04</div><h3>Configuration that respects history</h3><p>Pricing, sessions, validity and holidays are effective-dated and scheduled ahead rather than edited in place.</p><div class="pm-trade"><b>Trade-off</b>More setup work for admins — but past transactions keep the rules that applied at the time.</div></div>
+          <img class="pm-shot" src="images/permit/configuration.png" alt="Configuration with effective dates (sample data)" loading="lazy">
+        </div>
+
+        <div class="pm-dec">
+          <div><div class="no">05</div><h3>Clear permission boundaries</h3><p>Staff see annual requests; approval, rejection and hold stay admin-only, and every decision is logged.</p><div class="pm-trade"><b>Trade-off</b>Staff can't resolve an approval alone — but responsibility and audit are unambiguous.</div></div>
+          <img class="pm-shot" src="images/permit/annual-review.png" alt="Annual request review (sample data)" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08 BEYOND THE BRIEF ================= -->
+    <section class="pm-band leaf" id="beyond">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>08</i>Beyond the brief</p><h2>Seven features I proposed that weren't in the requirements</h2></div>
+          <p>Each one was scoped, designed and shipped inside the three releases.</p>
+        </div>
+        <div class="pm-bento">
+          <div class="big">
+            <span class="pm-tag">Wallet</span><h3>My Pass Wallet</h3>
+            <p>One tap to the right QR at the gate: a desktop drawer and a swipeable mobile view, colour-coded by permit type.</p>
+            <div class="pm-swatches"><span style="background:#BFFF58;color:#0F3527">Daily</span><span style="background:#007A73">Monthly</span><span style="background:#184D3B">Annual</span></div>
+            <img class="pm-shot" src="images/permit/pass-wallet.jpg" alt="My Pass Wallet — desktop drawer and mobile (sample data)" loading="lazy">
+          </div>
+          <div><span class="pm-tag">Self-service</span><h3>Annual holder portal</h3><p>OTP login, review details, one online edit with the permit data locked.</p></div>
+          <div class="moss"><span class="pm-tag">Operations</span><h3>Holiday calendar</h3><p>Pauses online sales on closed dates and warns visitors the day before.</p></div>
+          <div><span class="pm-tag">Insight</span><h3>"Currently in park"</h3><p>Occupancy broken down by session and date, not just a single number.</p></div>
+          <div class="bark"><span class="pm-tag">Support</span><h3>Permit ID pop-up</h3><p>Buyer, entry and exit, and payment details in one panel for staff.</p></div>
+          <div class="wide"><span class="pm-tag">Giving</span><h3>Donations &amp; community contributions</h3><p>An optional contribution kept clearly separate from the permit payment, plus a section recognising individual, CSR and sponsorship support of the park.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09 TRUST ================= -->
+    <section class="pm-band dark" id="trust">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>09</i>Designing for trust</p><h2>A public service handling payments and biometric data</h2></div>
+          <p>Good screens weren't enough — the system had to be safe, auditable and predictable.</p>
+        </div>
+        <div class="pm-trust">
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><h3>Informed consent before face registration</h3><p>Retention and deletion policies are stated before the camera opens, not buried in terms.</p></div>
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M8 4h10v16H6V6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><h3>Audit logs where they matter</h3><p>Approvals, configuration changes, pass changes and cash collection all leave a record.</p></div>
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><h3>No duplicate charges or permits</h3><p>One payment, one permit, one QR per visitor — retries cannot create a second pass.</p></div>
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>One time zone for all rules</h3><p>Sessions, validity and payment deadlines all resolve against a single clock.</p></div>
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>SMS notifications</h3><p>Tickets and annual decisions reach people where they already are, including the 30-day payment window.</p></div>
+          <div><span class="pm-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg></span><h3>Open questions raised early</h3><p>Entry capture method, face-data consent and retention, and the annual application window were resolved before build.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10 OUTCOME ================= -->
+    <section class="pm-band forest" id="outcome">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>10</i>Outcome &amp; releases</p><h2>Designed, built and shipped — live and used daily</h2></div>
+          <p>I carried Phase 2 from the first brief to production: the designs and the frontend, delivered in three releases, each one usable on its own.</p>
+        </div>
+        <div class="pm-releases">
+          <div class="pm-rel"><div class="dot">A</div><h3>Core commerce</h3><p>Catalogue, member login, daily and monthly purchase, face enrolment, payment, SMS and QR, member dashboard.</p></div>
+          <div class="pm-rel"><div class="dot">B</div><h3>Staff operations</h3><p>Staff portal, counter ticketing, cash and UPI, printing, occupancy.</p></div>
+          <div class="pm-rel"><div class="dot">C</div><h3>Annual &amp; admin</h3><p>Annual workflow, admin dashboards, pass control, configuration, reports, donations, user management.</p></div>
+        </div>
+        <div class="pm-outnote"><span class="pm-ic" style="background:rgba(255,255,255,.12);color:#fff;flex:none"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>Under NDA.</b> The client, the live product and its usage data are covered by a non-disclosure agreement, so the park isn't named and screens use sample data. I'm happy to walk through the work and its impact in a conversation.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= 11 LEARNINGS ================= -->
+    <section class="pm-band" id="learnings">
+      <div class="pm-wrap">
+        <div class="pm-head">
+          <div><p class="ch"><i>11</i>Learnings</p><h2>Four things I learned</h2></div>
+          <p>What I'd carry into the next complex, multi-role product.</p>
+        </div>
+        <div class="pm-learn">
+          <div><span class="n">01</span><h3>Map every status before drawing a screen</h3><p>That is where the hard problems are — not in the layout.</p></div>
+          <div><span class="n">02</span><h3>Observe the counter, not just the website</h3><p>Assisted service shaped half the system.</p></div>
+          <div><span class="n">03</span><h3>Propose what's missing</h3><p>The most-used features came from gaps in the brief.</p></div>
+          <div><span class="n">04</span><h3>Building it changes how you design it</h3><p>Developing the frontend myself meant every state I designed had to work in code — edge cases surfaced early, and nothing was lost in handoff.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More case studies -->
+    <section class="shell">
+      <div class="card reveal">
+        <h2 class="cs-h2" style="font-size:40px">More case studies</h2>
+        <div class="more-cs">
+          <a href="case-chatbot.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/chatbot/chatbot-card.png" alt=""></div>
+            <div><span class="tile-tag">02 · AI customer support</span><h3 style="font-size:28px;margin:6px 0 12px">AI Travel Assistant &amp; Agent Desk</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+          <a href="case-lng.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/lng/lng-card.jpg" alt=""></div>
+            <div><span class="tile-tag">03 · Energy logistics</span><h3 style="font-size:28px;margin:6px 0 12px">LNG Distribution &amp; Station Operations</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="card"><div class="footer-grid">
+      <div><h4>Based in</h4><p class="foot-big">Hyderabad, India</p><p class="foot-small">IST · UTC+5:30 · Open to full-time roles and design conversations.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html#work">Selected work</a></li><li><a href="about.html">About me</a></li><li><a href="about.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Links</h4><ul><li><a href="mailto:sreejaporan@gmail.com">Email</a></li><li><a href="tel:+918096697603">Phone</a></li><li><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div></div>
+  </footer>
+  <div class="fine"><span>Design &amp; content © 2026 Srija Porandla. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  <a href="index.html#contact" class="buddy" aria-label="Contact"><span class="mono">SP</span></a>
+  <script src="main.js"></script>
+</body>
+</html>

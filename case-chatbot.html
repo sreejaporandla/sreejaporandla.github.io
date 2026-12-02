@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Travel Assistant | Srija Porandla</title>
+  <meta name="description" content="Case study: a multilingual AI travel assistant that lets airline customers book flights end to end and manage their trip in one chat — with an agent chat portal and an admin portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Outfit:wght@300..800&family=Manrope:wght@400;500;600&family=Caveat:wght@600&family=Courier+Prime&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    Structure follows the Visme deck: Overview & role → Problem → Users → Capabilities →
+    5 design decisions → Agent portal → Admin portal → Designing for AI mistakes → Outcome → Learnings.
+    [Square brackets] = placeholders. Chat mockups marked "Illustration" are HTML recreations
+    of the flows; real screens are your screenshots, cropped with CSS.
+  -->
+  <header class="header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><span class="mono">SP</span>Srija Porandla</a>
+      <nav class="pill-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+      <div class="header-actions"><a href="index.html#contact" class="btn-black">✉ <span>Let's talk</span></a><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener" class="btn-black sq" aria-label="LinkedIn">in</a></div>
+    </div>
+  </header>
+  <nav class="pill-nav float-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+
+  <main class="cb">
+    <!-- ================= COVER ================= -->
+    <section class="shell hero">
+      <div class="cb-cover" style="max-width:1200px;margin:0 auto">
+        <p class="eyebrow-w">Case study · Conversational AI · Airline</p>
+        <h1>AI Travel Assistant: <em>book a flight</em> just by chatting</h1>
+        <p class="lead-w">A multilingual assistant where customers book flights end to end and manage their whole trip in one conversation — backed by an agent chat portal and an admin portal.</p>
+        <div class="cb-meta">
+          <div><small>My role</small><span>AI Product Designer · end to end</span></div>
+          <div><small>Surfaces</small><span>Chat assistant · Agent portal · Admin portal</span></div>
+          <div><small>Platform</small><span>Web &amp; mobile</span></div>
+          <div><small>Status</small><span>Live · client under NDA</span></div>
+        </div>
+        <div class="cb-stage">
+          <div class="shot"><img src="images/chatbot/chat-topics.png" alt="Chat assistant opening with booking and baggage topics"></div>
+          <div class="shot"><img src="images/chatbot/chat-flight-results.png" alt="Flight results as cards inside the chat with three fare options"></div>
+          <div class="shot desk"><img src="images/chatbot/agent-chat.png" alt="Agent chat portal with an active conversation"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="card" style="padding-top:8px;padding-bottom:8px">
+
+        <!-- ================= 01 OVERVIEW ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">01</div><div class="lbl">Overview &amp; role</div></div>
+          <div class="cb-body">
+            <h2>Three connected surfaces, one customer journey</h2>
+            <p>As AI Product Designer, I designed the customer chat assistant for web and mobile, alongside the agent chat portal and admin portal — connecting the customer's journey with the tools the airline's team uses to support it.</p>
+            <div class="cb-map">
+              <div class="cb-node">
+                <div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div>
+                <b>Customer assistant</b><span>Books flights and manages trips through a multilingual conversation — from first search to boarding pass.</span><br><span class="who">Travellers</span>
+              </div>
+              <div class="cb-link"><i>handoff<br>+ history</i></div>
+              <div class="cb-node">
+                <div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
+                <b>Agent chat portal</b><span>When the assistant can't resolve a request, a human agent steps in and helps the customer continue.</span><br><span class="who">Support agents</span>
+              </div>
+              <div class="cb-link"><i>config<br>+ access</i></div>
+              <div class="cb-node">
+                <div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+                <b>Admin portal</b><span>Configures the assistant and the service, oversees support and manages who has access.</span><br><span class="who">Administrators</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 02 PROBLEM ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">02</div><div class="lbl">Problem</div></div>
+          <div class="cb-body">
+            <h2>Routine airline tasks become cumbersome across disconnected pages and forms</h2>
+            <p>Booking a flight, checking in or adding baggage can send travellers across multiple pages and long forms. When plans go wrong, they wait in support queues and repeat booking details to explain the issue.</p>
+            <div class="cb-ba">
+              <div class="cb-before">
+                <h4>Before · page by page</h4>
+                <div class="cb-pages"><span>Search</span><span>Results</span><span>Fares</span><span>Passenger form</span><span>Seat map</span><span>Baggage</span><span>Payment</span><span>Support queue</span></div>
+                <ul><li>Long forms on small screens</li><li>Help lives somewhere else</li><li>Details repeated to every agent</li></ul>
+              </div>
+              <div class="cb-after">
+                <h4>After · one conversation</h4>
+                <div class="cb-onechat">
+                  <div class="row"><b>1</b>"Delhi to New York on 9 Sep"</div>
+                  <div class="row"><b>2</b>Tap a fare on a flight card</div>
+                  <div class="row"><b>3</b>"2 adults, 2 children, 1 infant"</div>
+                  <div class="row"><b>4</b>Seat, baggage, pay — still in chat</div>
+                </div>
+                <ul><li>Guided, tap-first steps</li><li>Help is the same conversation</li><li>Agents see the full history</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 03 USERS ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">03</div><div class="lbl">Users</div></div>
+          <div class="cb-body">
+            <h2>Two people on either side of every chat</h2>
+            <div class="cb-personas">
+              <div class="cb-persona">
+                <header><div class="cb-ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg></div><div><b>Traveller</b><small>Web &amp; mobile · any language</small></div></header>
+                <div class="grid">
+                  <div><h5>Needs</h5><ul><li>Get a task done fast</li><li>Answers in their language</li><li>Clear choices on a small screen</li></ul></div>
+                  <div><h5>Frustrations</h5><ul><li>Long, multi-page forms</li><li>Hunting for the right menu</li><li>Repeating details to support</li></ul></div>
+                </div>
+              </div>
+              <div class="cb-persona">
+                <header><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><div><b>Support agent</b><small>Agent chat portal · desktop</small></div></header>
+                <div class="grid">
+                  <div><h5>Needs</h5><ul><li>Context the moment a chat arrives</li><li>Fast, consistent replies</li><li>A way to share the load</li></ul></div>
+                  <div><h5>Frustrations</h5><ul><li>Several chats at once</li><li>Customers starting over</li><li>No view of who's free</li></ul></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 04 CAPABILITIES ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">04</div><div class="lbl">Capabilities</div></div>
+          <div class="cb-body">
+            <h2>The whole trip, in one chat</h2>
+            <div class="cb-caps">
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-8-7 15-3-6z"/><path d="M11.5 14.5l10-9"/></svg></div><b>Book flights</b><span>Search, compare fare options, add passengers and complete the booking in chat.</span></div>
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><b>Check in</b><span>Check in and get the boarding pass without leaving the conversation.</span></div>
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><b>Manage booking</b><span>Modify or cancel a booking, or correct a passenger name.</span></div>
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M7 4v9h10"/><path d="M7 13l-1 7M17 13v7M7 9h7"/></svg></div><b>Seat selection</b><span>Choose or change seats without a separate seat-map page.</span></div>
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></div><b>Baggage</b><span>Allowance, extra bags, restricted items, damaged or lost baggage.</span></div>
+              <div class="cb-cap"><div class="cb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b>In your language</b><span>Flight status, schedules and help — in the traveller's preferred language.</span></div>
+            </div>
+            <div class="cb-screens">
+              <h4>A full booking, without leaving the chat</h4>
+              <div class="grid">
+                <figure><div class="shot"><img src="images/chatbot/chat-search.png" alt="Searching for a flight in chat" loading="lazy"></div><figcaption><b>1</b>Search in plain words</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-flight-results.png" alt="Flight cards with fares" loading="lazy"></div><figcaption><b>2</b>Pick a flight &amp; fare</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-passengers.png" alt="Passengers entered in one sentence" loading="lazy"></div><figcaption><b>3</b>Add travellers</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-seat.png" alt="Seat map inside the chat" loading="lazy"></div><figcaption><b>4</b>Choose seats</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-baggage.png" alt="Adding extra baggage" loading="lazy"></div><figcaption><b>5</b>Add baggage</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-payment.png" alt="Trip summary before payment" loading="lazy"></div><figcaption><b>6</b>Review &amp; pay</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-confirmed.png" alt="Booking confirmed with reference" loading="lazy"></div><figcaption><b>7</b>Booking confirmed</figcaption></figure>
+                <figure><div class="shot"><img src="images/chatbot/chat-checkin.png" alt="Check-in and boarding pass" loading="lazy"></div><figcaption><b>8</b>Check in &amp; board</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 05 DESIGN DECISIONS ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">05</div><div class="lbl">5 design decisions</div></div>
+          <div class="cb-body">
+            <h2>What made it work</h2>
+
+            <div class="cb-dec">
+              <div>
+                <span class="tag"><i>1</i>Entry point</span>
+                <h3>Start with topics, not a blank box</h3>
+                <p>An empty "Ask me anything" field makes people guess what the assistant can do. Topic cards grouped under Baggage and Booking give a clear starting point, and quick-reply chips keep suggesting the next step.</p>
+                <div class="cb-trade"><b>Trade-off</b>A topic grid takes more space than one input — but shows what's possible at a glance. Typing and voice stay available for everything else.</div>
+              </div>
+              <div class="cb-visual"><div class="shot phone"><img src="images/chatbot/chat-topics.png" alt="Topic cards grouped under Booking and Baggage" loading="lazy"></div></div>
+            </div>
+
+            <div class="cb-dec rev">
+              <div>
+                <span class="tag"><i>2</i>Booking</span>
+                <h3>A complete booking inside the chat</h3>
+                <p>Results arrive as compact flight cards — flight number, dates, times and route — with three fare options as buttons. Comparing and choosing a fare is one tap, and the customer never leaves the conversation.</p>
+                <div class="cb-trade"><b>Trade-off</b>A chat window is narrow. Cards show only what's needed to decide; fare details stay one tap away.</div>
+              </div>
+              <div class="cb-visual"><div class="shot phone"><img src="images/chatbot/chat-flight-results.png" alt="Flight cards with three fare options each" loading="lazy"></div></div>
+            </div>
+
+            <div class="cb-dec">
+              <div>
+                <span class="tag"><i>3</i>Input</span>
+                <h3>Natural language, with an example</h3>
+                <p>Some answers are faster to type than tap. When asking for passengers, the assistant shows a sample reply so customers can answer in one sentence — and the answer is played back as clear values before moving on.</p>
+                <div class="cb-trade"><b>Trade-off</b>Free text is quicker but less predictable than buttons. The example keeps it flexible while steering people toward something the assistant understands.</div>
+              </div>
+              <div class="cb-visual"><div class="shot phone"><img src="images/chatbot/chat-passengers.png" alt="Passengers typed in one sentence and played back as clear values" loading="lazy"></div></div>
+            </div>
+
+            <div class="cb-dec rev">
+              <div>
+                <span class="tag"><i>4</i>Language</span>
+                <h3>Speak the customer's language</h3>
+                <p>The assistant is multilingual, so travellers can book and get help in the language they're most comfortable with. Topic cards, chips and flight cards were designed to hold up when labels grow longer after translation.</p>
+                <div class="cb-trade"><b>Trade-off</b>Fixed-width buttons look neat in English but break in longer languages — so components flex with their content, and the whole layout mirrors for right-to-left languages like Arabic. [Add: which languages, and how customers switch.]</div>
+              </div>
+              <div class="cb-visual"><div class="shot phone"><img src="images/chatbot/chat-language.png" alt="The assistant in Arabic with a right-to-left layout and language switcher" loading="lazy"></div></div>
+            </div>
+
+            <div class="cb-dec">
+              <div>
+                <span class="tag"><i>5</i>Handoff</span>
+                <h3>Hand over to a human, without starting over</h3>
+                <p>If the assistant can't help, the conversation moves to a live agent with its full history — so the customer never repeats their booking details.</p>
+                <div class="cb-trade"><b>Trade-off</b>Offering a human too early wastes agent time; too late frustrates customers. The handoff is a designed step, not a last resort hidden behind failures.</div>
+              </div>
+              <div class="cb-visual"><div class="shot phone"><img src="images/chatbot/chat-handoff.png" alt="Customer chat handed over to a live agent with history" loading="lazy"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 06 AGENT PORTAL ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">06</div><div class="lbl">Agent portal</div></div>
+          <div class="cb-body">
+            <h2>One desk for agents juggling several chats</h2>
+            <div class="cb-wide"><div class="shot desk"><img src="images/chatbot/agent-chat.png" alt="Agent chat portal: active chats, the handed-over conversation with assistant history, booking context and quick replies" loading="lazy"></div></div>
+            <p class="cb-cap-note">Active chat — the assistant's earlier messages, booking context and quick replies sit next to the conversation.</p>
+            <div class="cb-wide"><div class="shot desk"><img src="images/chatbot/agent-requests.png" alt="Chat requests queue with topic, language, handover reason and waiting time" loading="lazy"></div></div>
+            <p class="cb-cap-note">Chat requests — every handover shows the topic, language, why the assistant handed it over and how long the customer has waited.</p>
+            <div class="cb-three">
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><b>Requests vs active chats</b><span>Separate queues keep new requests apart from conversations in progress.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div><b>Share the load</b><span>See other agents, then assign, unassign or delete a chat right from its header.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10l2 2 4-4"/></svg></div><b>Reply in one tap</b><span>Quick replies and new-request notifications keep responses fast and consistent.</span><div class="cb-replies"><span>Give me a minute</span><span>How may I help you?</span><span>Thank you for contacting us</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 07 ADMIN PORTAL ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">07</div><div class="lbl">Admin portal</div></div>
+          <div class="cb-body">
+            <h2>Running the service without engineering help</h2>
+            <div class="cb-three">
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><b>Service configuration</b><span>Shape the assistant's settings and booking experience so conversations match how travellers plan and manage trips. [Add examples.]</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><b>Support oversight</b><span>A central view of customer support to oversee activity and review how requests are handled. [Add specifics.]</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><b>Team access management</b><span>Manage the agents and admins who run the service, giving each the right access.</span></div>
+            </div>
+            <div class="cb-wide"><div class="shot desk"><img src="images/chatbot/admin-dashboard.png" alt="Admin dashboard with conversations, resolution, bookings in chat, top topics and handoff reasons" loading="lazy"></div></div>
+            <p class="cb-cap-note">Dashboard — how the assistant is doing, what people ask about and why chats reach agents. (Sample data.)</p>
+            <div class="cb-desk-pair">
+              <figure style="margin:0"><div class="shot desk"><img src="images/chatbot/admin-config.png" alt="Topics and replies configuration with an edit drawer per language" loading="lazy"></div><p class="cb-cap-note">Topics &amp; replies — wording per language and when to hand over</p></figure>
+              <figure style="margin:0"><div class="shot desk"><img src="images/chatbot/admin-users.png" alt="Users and roles with permissions per agent" loading="lazy"></div><p class="cb-cap-note">Users &amp; roles — languages, chat limits and permissions</p></figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 08 AI MISTAKES ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">08</div><div class="lbl">Designing for AI mistakes</div></div>
+          <div class="cb-body">
+            <h2>A wrong turn should be easy to recover from</h2>
+            <p>AI assistants misunderstand people. Instead of hoping they won't, every step has a way back.</p>
+            <div class="cb-split">
+            <div class="cb-three">
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div><b>Fallback options</b><span>Topics and quick-reply chips stay available, so a misunderstood message never becomes a dead end.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6l4 1a2 2 0 0 1 1.5 2.3L17 20H9l-3-5 3-1z"/></svg></div><b>Visual choices</b><span>Flights and fares appear as cards to tap — customers confirm a choice instead of trusting a typed interpretation.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>Human support</b><span>A clear path to a live agent, with the chat history carried over.</span></div>
+            </div>
+            <div class="cb-visual" style="min-height:0"><div class="shot phone"><img src="images/chatbot/chat-fallback.png" alt="The assistant didn't understand, offers likely topics, a rephrase option and a human agent" loading="lazy"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 09 OUTCOME ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">09</div><div class="lbl">Outcome</div></div>
+          <div class="cb-body">
+            <h2>Live in production</h2>
+            <p>The assistant, agent portal and admin portal are live and used by the airline's customers and support team.</p>
+            <div class="cb-three">
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><b>Shipped end to end</b><span>All three surfaces — customer assistant, agent chat portal and admin portal — went live together.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-8-7 15-3-6z"/><path d="M11.5 14.5l10-9"/></svg></div><b>The whole trip in chat</b><span>Customers can search, book, check in, choose seats, add baggage and manage bookings without leaving the conversation.</span></div>
+              <div><div class="cb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b>Built for many languages</b><span>Multilingual conversations, including right-to-left layouts, with a human agent always one step away.</span></div>
+            </div>
+            <div class="cb-trade" style="margin-top:20px"><b>Under NDA</b>The client, the live product and its performance data are covered by a non-disclosure agreement. The screens on this page are recreated with sample names, flights and numbers. I'm happy to walk through the work and its impact in more detail in a conversation.</div>
+          </div>
+        </div>
+
+        <!-- ================= 10 LEARNINGS ================= -->
+        <div class="cb-sec">
+          <div class="cb-rail"><div class="no">10</div><div class="lbl">Learnings</div></div>
+          <div class="cb-body">
+            <h2>What I'd carry forward</h2>
+            <div class="cb-three">
+              <div><div class="n">01</div><b>Make the first message easy to start</b><span>Guided prompts and quick replies help travellers take their next step instead of facing a blank box.</span></div>
+              <div><div class="n">02</div><b>Keep booking choices inside the chat</b><span>Compact, tappable choices keep decisions in the flow instead of sending people to another page.</span></div>
+              <div><div class="n">03</div><b>Carry context from chat to human support</b><span>Handoff works only when the agent sees what the customer already said.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="card reveal">
+        <h2 class="cs-h2" style="font-size:40px">More case studies</h2>
+        <div class="more-cs">
+          <a href="case-permit.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/permit/permit-card.jpg" alt=""></div>
+            <div><span class="tile-tag">01 · Public service platform</span><h3 style="font-size:28px;margin:6px 0 12px">Digital Permit Management</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+          <a href="case-lng.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/lng/lng-card.jpg" alt=""></div>
+            <div><span class="tile-tag">03 · Energy logistics</span><h3 style="font-size:28px;margin:6px 0 12px">LNG Distribution &amp; Station Operations</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="card"><div class="footer-grid">
+      <div><h4>Based in</h4><p class="foot-big">Hyderabad, India</p><p class="foot-small">IST · UTC+5:30 · Open to full-time roles and design conversations.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html#work">Selected work</a></li><li><a href="about.html">About me</a></li><li><a href="about.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Links</h4><ul><li><a href="mailto:sreejaporan@gmail.com">Email</a></li><li><a href="tel:+918096697603">Phone</a></li><li><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div></div>
+  </footer>
+  <div class="fine"><span>Design &amp; content © 2026 Srija Porandla. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  <a href="index.html#contact" class="buddy" aria-label="Contact"><span class="mono">SP</span></a>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LNG Distribution &amp; Station Operations | Srija Porandla</title>
+  <meta name="description" content="Case study: a two-role mobile app and a web portal that connect LNG dispatch, truck tracking, station readings, helpdesk and reconciliation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Outfit:wght@300..800&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&family=Courier+Prime&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    Palette: navy #0E2A3B · green #1E7B34 · red #D7262E · gold #F2C21B · mist #F3F5F1
+    Cover image: images/lng/lng-card.jpg, exported from design/lng-card.html.
+    The client, project name, country and GPS vendor are intentionally not named (NDA).
+    All numbers in the UI snippets are sample data.
+  -->
+  <header class="header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><span class="mono">SP</span>Srija Porandla</a>
+      <nav class="pill-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+      <div class="header-actions"><a href="index.html#contact" class="btn-black">✉ <span>Let's talk</span></a><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener" class="btn-black sq" aria-label="LinkedIn">in</a></div>
+    </div>
+  </header>
+  <nav class="pill-nav float-nav"><a href="index.html">Home</a><a href="index.html#work" class="active">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+
+  <main class="ln">
+
+    <!-- ================= COVER ================= -->
+    <section class="ln-cover">
+      <div class="ln-wrap">
+        <p class="kick">Case study · Energy logistics</p>
+        <h1>LNG distribution &amp; station operations, <em>on one platform.</em></h1>
+        <p class="lede">A mobile app for two roles and a web portal that replaced paper logs, phone calls and spreadsheets — connecting dispatch, live truck tracking, station readings, helpdesk and reconciliation.</p>
+        <div class="ln-meta">
+          <div><small>My role</small><b>Product designer · UX/UI</b></div>
+          <div><small>Platforms</small><b>iOS &amp; Android app · Web portal</b></div>
+          <div><small>Users</small><b>Customer stations · Logistics managers</b></div>
+          <div><small>Integrations</small><b>ERP dispatch data · Live GPS</b></div>
+          <div><small>Scope</small><b>55+ functional requirements · 24 screen groups</b></div>
+        </div>
+        <div class="ln-hero"><img src="images/lng/lng-card.jpg" alt="Tank readings screen with automatic consumption maths, a live truck card and an offload validation error"></div>
+      </div>
+    </section>
+
+    <div class="ln-wrap">
+      <div class="ln-body">
+        <aside class="ln-rail" aria-label="Sections">
+          <p>The pipeline</p>
+          <ol>
+            <li><a href="#overview"><i>01</i>Overview</a></li>
+            <li><a href="#problem"><i>02</i>The problem</a></li>
+            <li><a href="#users"><i>03</i>Users &amp; roles</a></li>
+            <li><a href="#journey"><i>04</i>End-to-end journey</a></li>
+            <li><a href="#decisions"><i>05</i>Design decisions</a></li>
+            <li><a href="#customer"><i>06</i>Customer app</a></li>
+            <li><a href="#manager"><i>07</i>Manager app</a></li>
+            <li><a href="#portal"><i>08</i>Web portal</a></li>
+            <li><a href="#delivery"><i>09</i>Delivery</a></li>
+            <li><a href="#outcome"><i>10</i>Outcome</a></li>
+          </ol>
+        </aside>
+
+        <div>
+          <!-- 01 OVERVIEW -->
+          <section class="ln-sec" id="overview">
+            <p class="no">01 · Overview</p>
+            <h2>Gas leaves the plant by truck. Everything after that was on paper.</h2>
+            <p class="intro">An LNG supplier delivers gas by truck to customer stations — factories, power sites and refuelling stations — where it is stored in tanks and drawn through flow meters. The supplier needed one system for what happens between the plant gate and the customer's tank.</p>
+            <p class="ln-role">I was the <b>product designer</b> on the project — from the stakeholder workshops and wireframe walkthroughs that shaped the requirements, through information architecture, flows and UI for both mobile roles and the web portal, to developer handoff.</p>
+            <div class="ln-g3">
+              <div class="ln-surf"><small>Mobile · Customer</small><h3>Station app</h3><p>Daily tank and flow-meter readings, truck offload reports, live truck tracking, helpdesk and station chat.</p><span class="who">Customer station staff</span></div>
+              <div class="ln-surf"><small>Mobile · Logistics</small><h3>Manager app</h3><p>Access approvals, customer and station records, reports, ticket handling, chat rooms and truck status updates.</p><span class="who">Logistics managers</span></div>
+              <div class="ln-surf"><small>Web · Logistics</small><h3>Operations portal</h3><p>Dispatch overview, utilised dispatches and audit, customer and weekly reports, station configuration and bulk upload.</p><span class="who">Logistics managers at a desk</span></div>
+            </div>
+            <div class="ln-nums">
+              <div><b>2</b><span>roles with separate navigation and permissions</span></div>
+              <div><b>3</b><span>surfaces sharing one data model</span></div>
+              <div><b>15</b><span>functional modules</span></div>
+              <div><b>2</b><span>external feeds: ERP waybills and live GPS</span></div>
+            </div>
+          </section>
+
+          <!-- 02 PROBLEM -->
+          <section class="ln-sec" id="problem">
+            <p class="no">02 · The problem</p>
+            <h2>Four records, four places, no shared picture.</h2>
+            <p class="intro">Tank readings, flow-meter readings, truck offload records and dispatch tracking were handled manually or across disconnected processes. Each one was fine on its own; together they couldn't answer the simple question — <em>how much gas did this station receive and use?</em></p>
+            <div class="ln-before">
+              <div class="col old">
+                <small>Before</small>
+                <ul>
+                  <li><div><b>Readings on paper or messages</b>Tank and meter numbers reached logistics late, and maths was done by hand.</div></li>
+                  <li><div><b>Offloads recorded loosely</b>Nothing tied the quantity offloaded back to the dispatched waybill.</div></li>
+                  <li><div><b>Trucks tracked by phone call</b>Stations didn't know when a truck would arrive, or that it was delayed.</div></li>
+                  <li><div><b>Issues raised informally</b>No ticket, no owner, no history.</div></li>
+                </ul>
+              </div>
+              <div class="arrow"><span>→</span></div>
+              <div class="col new">
+                <small>After</small>
+                <ul>
+                  <li><div><b>Structured daily readings</b>The system fills in the last values and does the maths.</div></li>
+                  <li><div><b>Offloads validated against the waybill</b>Quantities above the dispatched net weight are rejected.</div></li>
+                  <li><div><b>Live truck status on the home screen</b>Arriving, delayed, cancelled or diverted — with a map.</div></li>
+                  <li><div><b>Helpdesk with a lifecycle</b>Every ticket has an ID, a status and comments.</div></li>
+                </ul>
+              </div>
+            </div>
+            <div class="ln-impact">
+              <div><b>Delays in data capture</b>Readings arrived late, so stock decisions were made on old numbers.</div>
+              <div><b>No real-time visibility</b>Nobody could see where trucks were or when they'd arrive.</div>
+              <div><b>Inconsistent communication</b>Stations and logistics talked across phone, chat apps and email.</div>
+            </div>
+          </section>
+
+          <!-- 03 USERS -->
+          <section class="ln-sec" id="users">
+            <p class="no">03 · Users &amp; roles</p>
+            <h2>Two roles, one source of truth.</h2>
+            <p class="intro">Station staff work on their feet, on a phone, between other jobs. Logistics managers look after every station at once — on the go in the app and at a desk in the portal. Each role got its own navigation, built on the same records.</p>
+            <div class="ln-g2">
+              <div class="ln-persona">
+                <header><span class="av">⛽</span><div><b>Customer station user</b><small>On site · mobile only</small></div></header>
+                <p class="quote">"I need to log today's numbers quickly and know when the next truck arrives."</p>
+                <ul><li>Submits daily tank and flow-meter readings</li><li>Records truck entry, exit and quantity offloaded</li><li>Tracks inbound trucks live</li><li>Raises helpdesk tickets and chats with logistics</li></ul>
+              </div>
+              <div class="ln-persona">
+                <header><span class="av">🚚</span><div><b>Logistics manager</b><small>Operations · mobile + web</small></div></header>
+                <p class="quote">"I need to know every station's stock and every truck's status — and that the numbers add up."</p>
+                <ul><li>Approves user access and configures stations</li><li>Reconciles offloads against ERP dispatch data</li><li>Sends delay and diversion notices</li><li>Runs the helpdesk and exports reports</li></ul>
+              </div>
+            </div>
+            <div class="ln-matrix">
+              <table>
+                <thead><tr><th>What they can do</th><th>Customer user</th><th>Logistics manager</th></tr></thead>
+                <tbody>
+                  <tr><td>Submit readings &amp; offload reports</td><td><span class="ln-y">Yes</span></td><td><span class="ln-n">No</span></td></tr>
+                  <tr><td>View reports</td><td><span class="ln-y">Own station</span></td><td><span class="ln-y">All stations</span></td></tr>
+                  <tr><td>Approve registrations · enable / disable users</td><td><span class="ln-n">No</span></td><td><span class="ln-y">Yes</span></td></tr>
+                  <tr><td>Configure stations, tanks &amp; flow meters</td><td><span class="ln-n">No</span></td><td><span class="ln-y">Yes</span></td></tr>
+                  <tr><td>Raise tickets / resolve &amp; close tickets</td><td><span class="ln-y">Raise</span></td><td><span class="ln-y">Resolve</span></td></tr>
+                  <tr><td>Chat</td><td><span class="ln-y">Own station</span></td><td><span class="ln-y">All stations</span></td></tr>
+                  <tr><td>Web portal &amp; dispatch reconciliation</td><td><span class="ln-n">No</span></td><td><span class="ln-y">Yes</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 04 JOURNEY -->
+          <section class="ln-sec" id="journey">
+            <p class="no">04 · End-to-end journey</p>
+            <h2>From an ERP waybill to a reconciled delivery.</h2>
+            <p class="intro">Before any screen, I mapped the whole delivery across the systems and both roles. It showed where data enters, who acts on it and where it has to be checked — which became the backbone of the IA.</p>
+            <div class="ln-swim">
+              <div class="grid">
+                <div class="lane" style="grid-column:2">ERP &amp; GPS</div>
+                <div class="lane" style="grid-column:3">Logistics manager</div>
+                <div class="lane" style="grid-column:4">Customer station</div>
+                <div class="rn" style="grid-row:2">01</div><div class="st s1" style="grid-row:2;grid-column:2">Waybill arrives: truck, tank, tare / gross / net</div>
+                <div class="rn" style="grid-row:3">02</div><div class="st s2" style="grid-row:3;grid-column:3">Trucks dispatched in batches of 2–3</div>
+                <div class="rn" style="grid-row:4">03</div><div class="st s3" style="grid-row:4;grid-column:4">Station notified; truck shows on home with ETA</div>
+                <div class="rn" style="grid-row:5">04</div><div class="st s1" style="grid-row:5;grid-column:2">Live GPS: location, speed, last update</div>
+                <div class="rn" style="grid-row:6">05</div><div class="st s5" style="grid-row:6;grid-column:3">Delay or diversion notice, if needed</div>
+                <div class="rn" style="grid-row:7">06</div><div class="st s3" style="grid-row:7;grid-column:4">Truck arrives; entry, exit &amp; quantity recorded</div>
+                <div class="rn" style="grid-row:8">07</div><div class="st s4" style="grid-row:8;grid-column:2">Quantity checked against the waybill net weight</div>
+                <div class="rn" style="grid-row:9">08</div><div class="st s3" style="grid-row:9;grid-column:4">Tank &amp; flow-meter readings submitted daily</div>
+                <div class="rn" style="grid-row:10">09</div><div class="st s2" style="grid-row:10;grid-column:3">Reconcile, report &amp; export to Excel</div>
+              </div>
+              <div class="lg"><span style="--c:rgba(255,255,255,.4)">System</span><span style="--c:#1E7B34">Logistics action</span><span style="--c:#fff">Station action</span><span style="--c:#F2C21B">Validation</span><span style="--c:#D7262E">Exception</span></div>
+            </div>
+          </section>
+
+          <!-- 05 DECISIONS -->
+          <section class="ln-sec" id="decisions">
+            <p class="no">05 · Design decisions</p>
+            <h2>Six decisions that made the numbers trustworthy.</h2>
+            <p class="intro">Most of the design work was in the rules, not the layout: what the system fills in, what it checks, and what happens when real life doesn't fit the form.</p>
+            <div>
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 01</span>
+                  <h3>Let the system do the maths</h3>
+                  <p>Station staff only enter what they can read off the gauges. The app fills in the last stock from yesterday's reading, adds any truck offloaded in between, and calculates total stock and consumption.</p>
+                  <p class="why">Consumption = (last stock + offloaded) − total stock. Nobody types a total, so nobody gets one wrong.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>Tank readings <span class="ln-chip k">Today · 08:00</span></h4>
+                  <div class="row"><span>Tank 1</span><b>8,420 kg</b></div>
+                  <div class="row"><span>Tank 2</span><b>5,960 kg</b></div>
+                  <div class="row auto"><span>Last stock</span><b>12,300 kg</b></div>
+                  <div class="row auto"><span>Truck offloaded</span><b>9,800 kg</b></div>
+                  <div class="row auto"><span>Total stock</span><b>14,380 kg</b></div>
+                  <div class="total"><span>Consumption</span><b>7,720 kg</b></div>
+                </div></div>
+              </div>
+
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 02</span>
+                  <h3>Check the quantity where it's entered</h3>
+                  <p>Picking a waybill fills in the truck number from the ERP record. If the quantity offloaded is more than that waybill's net weight, the record isn't saved, and the error says what to fix.</p>
+                  <p class="why">Catching it on the phone, at the truck, is far cheaper than finding it during month-end reconciliation.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>Truck offload report</h4>
+                  <label>Waybill</label><div class="field"><span>WB-20418</span><span>▾</span></div>
+                  <label>Truck number</label><div class="field"><span>KT-482</span><span class="ln-chip g">auto</span></div>
+                  <label>Quantity offloaded</label><div class="field err"><span>10,250 kg</span><span style="color:#D7262E">Net 9,800</span></div>
+                  <div class="msg">Record not uploaded — please enter the correct quantity.</div>
+                </div></div>
+              </div>
+
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 03</span>
+                  <h3>Design for the truck that stays two days</h3>
+                  <p>Sometimes a truck arrives one day and leaves days later. Instead of forcing a complete record, staff can save the entry time now and come back to the same waybill to add the exit time, quantity and remarks.</p>
+                  <p class="why">An edge case from the workshops became a first-class flow, rather than a reason for staff to skip the app.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>WB-20418 · KT-482 <span class="ln-chip y">In progress</span></h4>
+                  <ul class="tl">
+                    <li><small>Mon · 14:32</small><b>Entry recorded</b><span>Saved without exit details</span></li>
+                    <li class="wait"><small>Wed · pending</small><b>Exit, quantity &amp; remarks</b><span>Same record, completed on departure</span></li>
+                  </ul>
+                  <div class="btn">Complete offload</div>
+                </div></div>
+              </div>
+
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 04</span>
+                  <h3>Don't approve people into an empty station</h3>
+                  <p>A customer's registration can't be approved until their station's location and storage — tanks, flow meters, capacities — are set up. The approve button explains why it's disabled and links straight to the setup.</p>
+                  <p class="why">Otherwise a new user's first reading would have nothing to calculate against.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>Access request <span class="ln-chip y">Pending</span></h4>
+                  <div class="row"><span>Customer ID</span><b>CS-0142</b></div>
+                  <div class="row"><span>Name</span><b>Station user</b></div>
+                  <div class="row"><span>Station setup</span><b style="color:#B81E25">Storage missing</b></div>
+                  <div class="note">Add tanks and flow meters for this station before approving.</div>
+                  <div class="btn off">Approve</div>
+                  <div class="btn ghost">Set up station →</div>
+                </div></div>
+              </div>
+
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 05</span>
+                  <h3>Set the baseline once, then lock it</h3>
+                  <p>The first user at a station enters the opening stock. After that, the field locks and every reading builds on the previous one. When a physical flow meter is replaced, managers use a dedicated reset instead of editing history.</p>
+                  <p class="why">Up to two flow meters per station; unlimited tanks. Resetting is explicit, so consumption never jumps silently.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>Flow meter readings</h4>
+                  <div class="row lock"><span>Last reading</span><b>482,130</b></div>
+                  <div class="row"><span>Flow meter 1</span><b>301,420</b></div>
+                  <div class="row"><span>Flow meter 2</span><b>189,060</b></div>
+                  <div class="row auto"><span>Total current</span><b>490,480</b></div>
+                  <div class="total"><span>Difference · logistics only</span><b>8,350</b></div>
+                </div></div>
+              </div>
+
+              <div class="ln-dec">
+                <div class="tx">
+                  <span class="k">Decision 06</span>
+                  <h3>One status language, everywhere</h3>
+                  <p>Trucks and tickets each got a short, fixed set of statuses, used the same way on the station app, the manager app and in notifications — so a "Delayed" truck or a "Resolved" ticket means the same thing to everyone.</p>
+                  <p class="why">Delay and diversion notices are written by the manager, so the status chips do the heavy lifting and the message adds context.</p>
+                </div>
+                <div class="ln-ui"><div class="box">
+                  <h4>Trucks</h4>
+                  <div class="ln-chips"><span class="ln-chip g">Arriving by 14:30</span><span class="ln-chip y">Delayed</span><span class="ln-chip r">Cancelled</span><span class="ln-chip b">Diverted</span></div>
+                  <h4 style="margin-top:20px">Helpdesk tickets</h4>
+                  <div class="ln-flow"><span class="ln-chip k">New</span><span class="ar">→</span><span class="ln-chip y">Accepted</span><span class="ar">→</span><span class="ln-chip g">Resolved</span><span class="ar">→</span><span class="ln-chip b">Closed</span></div>
+                  <div class="ln-flow" style="margin-top:10px"><span class="ln-chip k">New</span><span class="ar">→</span><span class="ln-chip r">Rejected</span></div>
+                </div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 CUSTOMER APP -->
+          <section class="ln-sec" id="customer">
+            <p class="no">06 · Customer app</p>
+            <h2>Everything a station needs, one thumb away.</h2>
+            <p class="intro">One app serves both roles; the user type is picked at sign-up. For station staff, the home screen shows the next truck and four quick links — tank readings, flow-meter readings, truck offload report and chat — with Readings, Home and Account in the bottom bar. Every form follows the same pattern: two-column fields, values the app can fill in are locked, and Back / Upload at the bottom.</p>
+            <div class="ln-phones">
+              <div><img class="ln-shot phone" src="images/lng/r-welcome.png" alt="Welcome screen with sign in and sign up" loading="lazy"><div class="ln-feat"><h4>Welcome</h4><p>Sign in or sign up — one app for station staff and logistics managers.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-signup.png" alt="Sign up with user type and customer ID" loading="lazy"><div class="ln-feat"><h4>Sign up</h4><p>User type and customer ID first; the account waits for a manager's approval.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-home.png" alt="Station home with inbound truck and quick links" loading="lazy"><div class="ln-feat"><h4>Home</h4><p>Station image, the next truck and four quick links.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-tank.png" alt="Tank readings form with automatic totals" loading="lazy"><div class="ln-feat"><h4>Tank readings</h4><p>Staff enter each tank; last stock, total and consumption are filled in.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-offload.png" alt="Truck offload report form" loading="lazy"><div class="ln-feat"><h4>Truck offload</h4><p>Waybill picker fills the truck; quantity is checked against net weight.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-confirm.png" alt="Confirm details before upload" loading="lazy"><div class="ln-feat"><h4>Confirm</h4><p>A summary to check before the record is uploaded.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-history.png" alt="Truck offload history with a pending exit" loading="lazy"><div class="ln-feat"><h4>History</h4><p>Records by date range, including trucks still waiting to leave.</p></div></div>
+              <div><img class="ln-shot phone" src="images/lng/r-empty.png" alt="Empty state for flow meter readings" loading="lazy"><div class="ln-feat"><h4>Empty states</h4><p>Every report tab tells people what to do next, not just "no data".</p></div></div>
+            </div>
+          </section>
+
+          <!-- 07 MANAGER APP -->
+          <section class="ln-sec" id="manager">
+            <p class="no">07 · Manager app</p>
+            <h2>Oversight that fits in a pocket.</h2>
+            <p class="intro">Managers are often away from a desk, so the decisions that block other people — access requests, ticket replies, truck delays — live in the app.</p>
+            <div class="ln-split">
+              <div class="ln-g2">
+                <div><img class="ln-shot phone" src="images/lng/r-requests.png" alt="Manager access requests with a blocked approval" loading="lazy"></div>
+                <div><img class="ln-shot phone" src="images/lng/r-truck.png" alt="Manager sending a truck delay update" loading="lazy"></div>
+              </div>
+              <div class="ln-g2" style="grid-template-columns:1fr">
+                <div class="ln-card"><h3>Access requests</h3><p>Registrations and profile-edit requests in one list, with customer ID, name, email and phone to check before approving.</p></div>
+                <div class="ln-card"><h3>Customers &amp; users</h3><p>Each station has two tabs: station details (contract quantities, storage, location) and its users, who can be disabled and re-enabled.</p></div>
+                <div class="ln-card"><h3>Reports &amp; helpdesk</h3><p>Daily tank, flow-meter and offload reports per station by date range; tickets moved from accepted to resolved to closed, with comments.</p></div>
+                <div class="ln-card"><h3>Truck updates</h3><p>When a truck is held or diverted, the manager writes a short notice that goes to every user at that station.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 08 WEB PORTAL -->
+          <section class="ln-sec" id="portal">
+            <p class="no">08 · Web portal</p>
+            <h2>Where the numbers are reconciled.</h2>
+            <p class="intro">The portal is for the desk work: comparing what was dispatched with what was offloaded, reviewing every station's week, and keeping station data accurate. Dense tables, but with sensible defaults — the last two months, searchable, exportable to Excel.</p>
+            <div class="ln-table">
+              <div class="bar"><b>Dispatch overview</b><div class="tools"><span>🔍 Search</span><span>Last 2 months ▾</span><span>Dispatch audit</span><span class="x">⬇ Excel</span></div></div>
+              <div class="sc"><table>
+                <thead><tr><th>Waybill</th><th>Dispatched</th><th>Truck</th><th>Station</th><th>Net (kg)</th><th>Offloaded (kg)</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>WB-20418</td><td>12 Jun</td><td>KT-482</td><td>Station 014</td><td class="num">9,800</td><td class="num">9,760</td><td><span class="ln-chip g">Utilised</span></td></tr>
+                  <tr><td>WB-20419</td><td>12 Jun</td><td>KT-517</td><td>Station 014</td><td class="num">10,120</td><td class="num">—</td><td><span class="ln-chip y">Pending offload</span></td></tr>
+                  <tr><td>WB-20422</td><td>13 Jun</td><td>KT-305</td><td>Station 027</td><td class="num">9,640</td><td class="num">9,640</td><td><span class="ln-chip g">Utilised</span></td></tr>
+                  <tr><td>WB-20425</td><td>13 Jun</td><td>KT-611</td><td>Station 031</td><td class="num">10,050</td><td class="num">—</td><td><span class="ln-chip b">In transit</span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div class="ln-g3" style="margin-top:16px">
+              <div class="ln-card"><h3>Dispatch &amp; utilised</h3><p>Every waybill, offloaded or pending, next to the station's offload record. A dispatch audit lists the raw ERP files received, by date.</p></div>
+              <div class="ln-card"><h3>Customer &amp; weekly reports</h3><p>One station's readings and offloads over any range, and a weekly sheet with one column per day for every station.</p></div>
+              <div class="ln-card"><h3>Stations &amp; setup</h3><p>Add stations one by one or by Excel upload with a template. Set addresses, contract quantities, tanks, flow meters and resets.</p></div>
+            </div>
+            <div style="margin-top:16px;display:grid;gap:16px">
+              <img class="ln-shot" src="images/lng/w-stations.png" alt="Customer stations list with Excel upload and add customer" loading="lazy">
+              <div class="ln-g2"><img class="ln-shot" src="images/lng/w-add.png" alt="Add new customer station form" loading="lazy"><img class="ln-shot" src="images/lng/w-detail.png" alt="Customer station detail with tanks and flow meters" loading="lazy"></div>
+              <img class="ln-shot" src="images/lng/w-history.png" alt="Report history of tank readings with calculated consumption" loading="lazy">
+            </div>
+          </section>
+
+          <!-- 09 DELIVERY -->
+          <section class="ln-sec" id="delivery">
+            <p class="no">09 · Delivery</p>
+            <h2>Designing the gaps, not just the screens.</h2>
+            <p class="intro">Requirements came out of stakeholder workshops and wireframe walkthroughs. While designing, I flagged what the brief left open and proposed a design answer for each, so they could be decided before build instead of during it.</p>
+            <div class="ln-card" style="padding:8px 24px">
+              <div class="ln-risk"><div class="q"><small>Open question</small>Delay and diversion notices are written by hand</div><span class="ar">→</span><div class="a">Fixed status chips carry the meaning; the manager's message only adds context. Templates are an easy next step.</div></div>
+              <div class="ln-risk"><div class="q"><small>Open question</small>No tank-level alert thresholds defined yet</div><span class="ar">→</span><div class="a">Readings and the weekly report are laid out so low-stock highlighting can be added without a redesign.</div></div>
+              <div class="ln-risk"><div class="q"><small>Dependency</small>ERP and GPS feeds are outside the team's control</div><span class="ar">→</span><div class="a">Every live view shows when data last updated, and the dispatch audit makes missing ERP files visible.</div></div>
+              <div class="ln-risk"><div class="q"><small>Constraint</small>Stations can lose connectivity</div><span class="ar">→</span><div class="a">Readings, offloads and messages are designed to queue and retry, with clear "not yet sent" states.</div></div>
+            </div>
+            <div class="ln-nfr">
+              <div><b>≤ 3s</b><span>for standard interactions like submitting a reading</span></div>
+              <div><b>≤ 10s</b><span>to generate two months of report data</span></div>
+              <div><b>99.5%</b><span>uptime target for the app and portal</span></div>
+              <div><b>WCAG 2.1 AA</b><span>target for the web portal</span></div>
+            </div>
+          </section>
+
+          <!-- 10 OUTCOME -->
+          <section class="ln-sec" id="outcome">
+            <p class="no">10 · Outcome</p>
+            <h2>One connected record, from plant gate to tank.</h2>
+            <div class="ln-out">
+              <h3>Dispatch, delivery, consumption and support now live in one place, for both sides of the delivery.</h3>
+              <ul>
+                <li>Designed two role-based mobile experiences and a web portal on one shared data model</li>
+                <li>Turned manual calculations into automatic, consistent values</li>
+                <li>Moved quantity checks to the point of entry, against ERP data</li>
+                <li>Gave stations live truck status instead of phone calls</li>
+                <li>Replaced informal issue reporting with a tracked ticket lifecycle</li>
+                <li>Made reconciliation a filter-and-export task instead of a spreadsheet exercise</li>
+              </ul>
+              <p class="nda">The client, project name and figures are confidential. All data shown is sample data.</p>
+            </div>
+            <div class="ln-learn">
+              <div><span class="n">01</span><h3>Map the journey before the screens</h3><p>The swimlane exposed the validation step and the hand-offs that shaped the whole IA.</p></div>
+              <div><span class="n">02</span><h3>Edge cases are where trust is won</h3><p>The two-day truck and the replaced meter mattered more to users than any visual detail.</p></div>
+              <div><span class="n">03</span><h3>Automate what people get wrong</h3><p>Every number the system calculates is one nobody has to argue about later.</p></div>
+              <div><span class="n">04</span><h3>Name the gaps early</h3><p>Flagging open questions during design made build decisions faster and calmer.</p></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- More case studies -->
+    <section class="shell">
+      <div class="card reveal">
+        <h2 class="cs-h2" style="font-size:40px">More case studies</h2>
+        <div class="more-cs">
+          <a href="case-permit.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/permit/permit-card.jpg" alt=""></div>
+            <div><span class="tile-tag">01 · Service design · Design + frontend</span><h3 style="font-size:28px;margin:6px 0 12px">Digital Permit Management</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+          <a href="case-chatbot.html" class="about-row" style="margin-top:0;grid-template-columns:1fr;gap:16px">
+            <div class="media"><img src="images/chatbot/chatbot-card.png" alt=""></div>
+            <div><span class="tile-tag">02 · AI customer support</span><h3 style="font-size:28px;margin:6px 0 12px">AI Travel Assistant &amp; Agent Desk</h3><span class="btn-black btn-green">Read case study →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="card"><div class="footer-grid">
+      <div><h4>Based in</h4><p class="foot-big">Hyderabad, India</p><p class="foot-small">IST · UTC+5:30 · Open to full-time roles and design conversations.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html#work">Selected work</a></li><li><a href="about.html">About me</a></li><li><a href="about.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Links</h4><ul><li><a href="mailto:sreejaporan@gmail.com">Email</a></li><li><a href="tel:+918096697603">Phone</a></li><li><a href="https://www.linkedin.com/in/srija-porandla-796a08240/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div></div>
+  </footer>
+  <div class="fine"><span>Design &amp; content © 2026 Srija Porandla. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  <a href="index.html#contact" class="buddy" aria-label="Contact"><span class="mono">SP</span></a>
+  <script src="main.js"></script>
+  <script>
+    // Highlight the current section in the pipeline rail
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.ln-rail a'));
+      var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function update() {
+        var y = window.scrollY + window.innerHeight * 0.35, cur = 0;
+        secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('on', i === cur); a.classList.toggle('done', i < cur); });
+      }
+      window.addEventListener('scroll', update, { passive: true }); update();
+    })();
+  </script>
+</body>
+</html>
